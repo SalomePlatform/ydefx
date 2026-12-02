@@ -1,4 +1,4 @@
-from salome.yacs import SALOMERuntime
+import SALOMERuntime
 import pickle
 import json
 import importlib

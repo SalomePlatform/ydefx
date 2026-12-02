@@ -1,7 +1,7 @@
-from salome.kernel import salome
-from salome.kernel import pylauncher
+import salome
+import pylauncher
 import os
-from salome.kernel.SALOME_CMOD import SALOME_Exception
+from SALOME import SALOME_Exception
 from .studyexception import StudyRunException
 
 _use_salome_servers = None
@@ -26,15 +26,14 @@ def forceNoSalomeServers():
   _use_salome_servers = False
 
 def createSalomeParameters():
-  from salome.kernel.LifeCycleCORBA import JobParameters, ResourceParameters
   _default()
   if _use_salome_servers:
-    result = JobParameters()
-    result.resource_required = ResourceParameters()
+    result = salome.JobParameters()
+    result.resource_required = salome.ResourceParameters()
   else:
     result = pylauncher.JobParameters_cpp()
   return result
-  
+
 _resourceManager = None
 def getResourcesManager():
   global _resourceManager
